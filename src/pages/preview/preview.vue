@@ -1,5 +1,5 @@
 <template>
-  <ui-page title="点餐" :show-back="true" :scrolled="scrolled" bg="/static/img/home-bg.png">
+  <ui-page title="点餐" :show-back="true" :scrolled="scrolled" :bg="$asset('home-bg.png')">
     <view class="pad">
       <!-- 分段切换 -->
       <view class="switch glass">
@@ -11,7 +11,7 @@
       <view class="welcome-row">
         <text class="welcome-title">今天吃点啥?</text>
         <view class="balance glass">
-          <image class="heart" src="/static/img/3d/j1.png" />
+          <image class="heart" :src="$asset('j1.png')" />
           <text class="balance-num">128</text>
           <text class="balance-arrow">›</text>
         </view>
@@ -20,7 +20,7 @@
 
       <!-- 大图 -->
       <view class="hero">
-        <image class="hero-img" src="/static/img/food/f0.jpg" mode="aspectFill" />
+        <image class="hero-img" :src="$asset('f0.jpg')" mode="aspectFill" />
         <view class="sticker">✳ 主厨推荐</view>
         <view class="hero-caption">
           <text class="hero-name">照烧鸡腿饭</text>
@@ -42,6 +42,7 @@
 </template>
 
 <script>
+import { asset } from '@/common/config'
 import UiPage from '@/components/ui-page.vue'
 export default {
   components: { UiPage },
@@ -49,10 +50,10 @@ export default {
     return {
       scrolled: false,
       foods: [
-        { id: 1, name: '番茄炖牛腩', love: 38, img: '/static/img/food/f1.jpg' },
-        { id: 3, name: '柠香蒜蓉虾', love: 30, img: '/static/img/food/f3.jpg' },
-        { id: 5, name: '牛油果沙拉', love: 18, img: '/static/img/food/f5.jpg' },
-        { id: 4, name: '老上海葱油面', love: 16, img: '/static/img/food/f4.jpg' }
+        { id: 1, name: '番茄炖牛腩', love: 38, img: asset('f1.jpg') },
+        { id: 3, name: '柠香蒜蓉虾', love: 30, img: asset('f3.jpg') },
+        { id: 5, name: '牛油果沙拉', love: 18, img: asset('f5.jpg') },
+        { id: 4, name: '老上海葱油面', love: 16, img: asset('f4.jpg') }
       ]
     }
   },

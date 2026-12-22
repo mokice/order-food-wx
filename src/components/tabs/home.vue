@@ -14,18 +14,18 @@
         <view class="welcome-row">
           <view class="title-wrap">
             <text class="welcome-title">今天吃点啥<text class="q">?</text></text>
-            <image class="doodle" src="/static/figma/doodle-title.svg" mode="aspectFit" />
+            <image class="doodle" :src="$asset('doodle-title.svg')" mode="aspectFit" />
           </view>
           <view class="balance glass" @tap="goWallet">
-            <image class="heart-icon" src="/static/img/3d/j1.png" />
+            <image class="heart-icon" :src="$asset('j1.png')" />
             <text class="balance-num">{{ user.love }}</text>
             <text class="balance-arrow">›</text>
           </view>
         </view>
         <view class="date" @tap="changeDate">
-          <image class="date-ico" src="/static/figma/icon-calendar.svg" mode="aspectFit" />
+          <image class="date-ico" :src="$asset('icon-calendar.svg')" mode="aspectFit" />
           <text class="date-text">{{ dateLabel }}</text>
-          <image class="date-arrow" src="/static/figma/icon-chevron-down.svg" mode="aspectFit" />
+          <image class="date-arrow" :src="$asset('icon-chevron-down.svg')" mode="aspectFit" />
         </view>
       </view>
 
@@ -36,12 +36,12 @@
           <view class="hero-shade"></view>
           <view class="hand-note-wrap">
             <text class="hand-note">多加了颗蛋</text>
-            <image class="hand-arrow" src="/static/figma/arrow-hand.svg" mode="aspectFit" />
+            <image class="hand-arrow" :src="$asset('arrow-hand.svg')" mode="aspectFit" />
           </view>
           <view class="hero-caption">
             <text class="hero-name">{{ hero.name }}</text>
             <view class="hero-love">
-              <image class="heart-icon" src="/static/img/3d/j1.png" />
+              <image class="heart-icon" :src="$asset('j1.png')" />
               <text>{{ hero.love }}</text>
               <text class="hero-unit"> / 份</text>
             </view>
@@ -49,7 +49,7 @@
         </view>
         <!-- 贴纸漂浮在图片上方，探出左边缘 -->
         <view class="sticker">
-          <image class="sticker-star" src="/static/figma/doodle-star.svg" mode="aspectFit" />
+          <image class="sticker-star" :src="$asset('doodle-star.svg')" mode="aspectFit" />
           <text>主厨推荐</text>
         </view>
         <view class="hero-add" @tap="addToBasket(hero.id)"><text class="plus">+</text></view>
@@ -59,7 +59,7 @@
       <view class="section pad">
         <text class="section-title">这餐有啥</text>
         <view class="search glass" @tap="goSearch">
-          <image class="search-ico" src="/static/figma/icon-search.svg" mode="aspectFit" />
+          <image class="search-ico" :src="$asset('icon-search.svg')" mode="aspectFit" />
           <text class="search-ph">搜菜名、食材</text>
         </view>
       </view>
@@ -79,7 +79,7 @@
             <text class="tile-name">{{ food.name }}</text>
             <view class="tile-bottom">
               <view class="tile-love">
-                <image class="heart-icon-sm" src="/static/img/3d/j1.png"  style="margin-right: 5rpx;"/>
+                <image class="heart-icon-sm" :src="$asset('j1.png')"  style="margin-right: 5rpx;"/>
                 <text style="line-height: 33rpx;">{{ food.love }}</text>
               </view>
               <view class="tile-add" @tap.stop="addToBasket(food.id)"><text class="plus">+</text></view>

@@ -5,7 +5,7 @@
       <view class="head pad">
         <text class="title">我的运动</text>
         <view class="balance glass" @tap="goWallet">
-          <image class="heart-icon" src="/static/img/3d/j1.png" />
+          <image class="heart-icon" :src="$asset('j1.png')" />
           <text class="balance-num">{{ user.love }}</text>
           <text class="balance-arrow">›</text>
         </view>
@@ -14,7 +14,7 @@
       <!-- 运动概览 -->
       <view class="summary pad">
         <view class="streak">
-          <image class="star-ico" src="/static/figma/streak-star.svg" mode="aspectFit" />
+          <image class="star-ico" :src="$asset('streak-star.svg')" mode="aspectFit" />
           <text>连续打卡 3 天</text>
         </view>
         <view class="metric">
@@ -24,8 +24,8 @@
         <view class="burn">本周运动　/　消耗 <text class="burn-num">368</text> 千卡</view>
         <!-- 鞋子模块：整体定位，移动时只调 shoe-wrap -->
         <view class="shoe-wrap">
-          <image class="shoe" src="/static/img/3d/j2.png" mode="aspectFit" />
-          <image class="shoe-sparkle" src="/static/figma/shoe-sparkle.svg" mode="aspectFit" />
+          <image class="shoe" :src="$asset('j2.png')" mode="aspectFit" />
+          <image class="shoe-sparkle" :src="$asset('shoe-sparkle.svg')" mode="aspectFit" />
         </view>
       </view>
 
@@ -88,6 +88,7 @@
 </template>
 
 <script>
+import { asset } from '@/common/config'
 import { user } from '@/common/data.js'
 import { TABS } from '@/common/tab-mixin.js'
 
@@ -103,12 +104,12 @@ export default {
         { w: '五', date: 19, done: false }, { w: '六', date: 20, done: false },
         { w: '日', date: 21, done: false }
       ],
-      today: { name: '髋部灵活性', meta: '3 个动作　·　12 分钟', img: '/static/img/sport/s0.jpg' },
+      today: { name: '髋部灵活性', meta: '3 个动作　·　12 分钟', img: asset('s0.jpg') },
       routines: [
-        { name: '髋部灵活性', sub: '12 分钟 · 放松一下久坐的腰部', img: '/static/img/sport/s0.jpg' },
-        { name: '90/90 转髋', sub: '3 分钟 · 慢慢来，左右都照顾到', img: '/static/img/sport/s1.jpg' },
-        { name: '跑前动态热身', sub: '8 分钟 · 出门前把身体叫醒', img: '/static/img/sport/s2.jpg' },
-        { name: '核心唤醒', sub: '10 分钟 · 稳稳地收住核心', img: '/static/img/sport/s3.jpg' }
+        { name: '髋部灵活性', sub: '12 分钟 · 放松一下久坐的腰部', img: asset('s0.jpg') },
+        { name: '90/90 转髋', sub: '3 分钟 · 慢慢来，左右都照顾到', img: asset('s1.jpg') },
+        { name: '跑前动态热身', sub: '8 分钟 · 出门前把身体叫醒', img: asset('s2.jpg') },
+        { name: '核心唤醒', sub: '10 分钟 · 稳稳地收住核心', img: asset('s3.jpg') }
       ]
     }
   },

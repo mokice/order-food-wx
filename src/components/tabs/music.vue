@@ -3,7 +3,7 @@
     <!-- 顶部标题 + 业务歌单入口（右侧留微信原生胶囊占位，不重绘胶囊） -->
     <view class="head pad">
       <text class="title">随身听</text>
-      <view class="round glass" @tap="goLists"><image class="list-ico" src="/static/figma/icon-playlist.svg" mode="aspectFit" /></view>
+      <view class="round glass" @tap="goLists"><image class="list-ico" :src="$asset('icon-playlist.svg')" mode="aspectFit" /></view>
     </view>
 
     <!-- 欢迎大字 + 3D 耳机 + 星形装饰 -->
@@ -13,9 +13,9 @@
         <text class="big">什么好？</text>
         <text class="scribble"></text>
       </view>
-      <image class="star-white" src="/static/figma/star-sparkle-white.svg" mode="aspectFit" />
-      <image class="headphone" src="/static/img/3d/j3.png" mode="aspectFit" />
-      <image class="star-lime" src="/static/figma/star-sparkle-lime.svg" mode="aspectFit" />
+      <image class="star-white" :src="$asset('star-sparkle-white.svg')" mode="aspectFit" />
+      <image class="headphone" :src="$asset('j3.png')" mode="aspectFit" />
+      <image class="star-lime" :src="$asset('star-sparkle-lime.svg')" mode="aspectFit" />
     </view>
 
     <!-- 每日推荐 -->
@@ -27,7 +27,7 @@
           <text class="daily-date">{{ daily.date }}</text>
           <text class="daily-name">{{ daily.name }}</text>
         </view>
-        <view class="play-btn"><image class="play-ico" src="/static/figma/icon-play.svg" mode="aspectFit" /></view>
+        <view class="play-btn"><image class="play-ico" :src="$asset('icon-play.svg')" mode="aspectFit" /></view>
       </view>
     </view>
 
@@ -62,20 +62,21 @@
 </template>
 
 <script>
+import { asset } from '@/common/config'
 export default {
   name: 'music',
   data() {
     return {
-      daily: { date: '06 / 18　星期四', name: '每日推荐', img: '/static/img/music/cover0.jpg' },
+      daily: { date: '06 / 18　星期四', name: '每日推荐', img: asset('cover0.jpg') },
       playlists: [
-        { name: '我喜欢的音乐', img: '/static/img/music/cover0.jpg', tilt: 0 },
-        { name: '跑步有风', img: '/static/img/music/cover1.jpg', tilt: 3 },
-        { name: '洗菜切菜，开火', img: '/static/figma/music/bitmap_5.png', tilt: 0 }
+        { name: '我喜欢的音乐', img: asset('cover0.jpg'), tilt: 0 },
+        { name: '跑步有风', img: asset('cover1.jpg'), tilt: 3 },
+        { name: '洗菜切菜，开火', img: asset('music_bitmap_5.png'), tilt: 0 }
       ],
       recents: [
-        { name: '零点过后', artist: '徐屿 / 蓝房间', img: '/static/figma/music/bitmap_6.png' },
-        { name: '草地上的星期天', artist: '小川和米粒', img: '/static/figma/music/bitmap_5.png' },
-        { name: '一万步到海边', artist: '苏——', img: '/static/figma/moments/bitmap_5.png' }
+        { name: '零点过后', artist: '徐屿 / 蓝房间', img: asset('music_bitmap_6.png') },
+        { name: '草地上的星期天', artist: '小川和米粒', img: asset('music_bitmap_5.png') },
+        { name: '一万步到海边', artist: '苏——', img: asset('moments_bitmap_5.png') }
       ]
     }
   },

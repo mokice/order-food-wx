@@ -18,7 +18,7 @@
       <!-- 标题栏（有 title 才渲染，模拟官方导航栏） -->
       <view v-if="title" class="ui-nav" :style="{ height: navHeight + 'px' }">
         <view v-if="showBack" class="ui-back" @tap="onBack">
-          <image class="ui-back-ico" src="/static/figma/icon-chevron-right.svg" mode="aspectFit" />
+          <image class="ui-back-ico" :src="$asset('icon-chevron-right.svg')" mode="aspectFit" />
         </view>
         <text class="ui-title">{{ title }}</text>
       </view>

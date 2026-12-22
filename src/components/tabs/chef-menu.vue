@@ -11,7 +11,7 @@
       <view class="head pad">
         <view class="title-wrap">
           <text class="title">这周吃什么</text>
-          <image class="doodle" src="/static/figma/doodle-title.svg" mode="aspectFit" />
+          <image class="doodle" :src="$asset('doodle-title.svg')" mode="aspectFit" />
         </view>
         <view class="chef-tag">主厨模式</view>
       </view>
@@ -59,7 +59,7 @@
             <text class="dish-name">{{ food.name }}</text>
             <text class="dish-brief">{{ food.brief }}</text>
             <view class="dish-love">
-              <image class="heart-icon" src="/static/img/3d/j1.png" />
+              <image class="heart-icon" :src="$asset('j1.png')" />
               <text>{{ food.love }}</text>
             </view>
           </view>

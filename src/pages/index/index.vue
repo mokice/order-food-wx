@@ -17,6 +17,7 @@
 </template>
 
 <script>
+import { asset } from '@/common/config'
 import UiPage from '@/components/ui-page.vue'
 import Home from '@/components/tabs/home.vue'
 import Sport from '@/components/tabs/sport.vue'
@@ -25,11 +26,11 @@ import Moments from '@/components/tabs/moments.vue'
 import Me from '@/components/tabs/me.vue'
 
 const BG = [
-  '/static/img/home-bg.png',
-  '/static/figma/sport-bg.png',
-  '/static/figma/music-bg.png',
-  '/static/figma/social-bg.png',
-  '/static/figma/me-bg.png'
+  asset('home-bg.png'),
+  asset('sport-bg.png'),
+  asset('music-bg.png'),
+  asset('social-bg.png'),
+  asset('me-bg.png')
 ]
 
 export default {
@@ -42,12 +43,12 @@ export default {
       momentsSeg: 0,
       momentsBg: BG[3],
       // 所有背景一次预加载，切换只淡入淡出，避免闪白
-      allBgs: [...new Set([...BG, '/static/figma/chef-bg.png', '/static/figma/moments/bg-white.png'])]
+      allBgs: [...new Set([...BG, asset('chef-bg.png'), asset('bg-white.png')])]
     }
   },
   computed: {
     bg() {
-      if (this.current === 0) return this.homeRole === 'chef' ? '/static/figma/chef-bg.png' : BG[0]
+      if (this.current === 0) return this.homeRole === 'chef' ? asset('chef-bg.png') : BG[0]
       if (this.current === 3) return this.momentsBg
       return BG[this.current]
     }

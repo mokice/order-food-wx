@@ -5,7 +5,7 @@
       <image class="banner-img" :src="cover" mode="aspectFill" />
       <view class="banner-name">
         <text class="banner-name-t">小满</text>
-        <image class="banner-avatar" src="/static/img/avatar/a6.jpg" mode="aspectFill" />
+        <image class="banner-avatar" :src="$asset('a6.jpg')" mode="aspectFill" />
       </view>
     </view>
 
@@ -19,7 +19,7 @@
         </view>
         <!-- 右侧留给微信原生胶囊，不自绘；相机按钮在其左侧 -->
         <view class="cam-wrap">
-          <view class="cam glass" @tap="share"><image class="cam-ico" src="/static/figma/icon-camera.svg" mode="aspectFit" /></view>
+          <view class="cam glass" @tap="share"><image class="cam-ico" :src="$asset('icon-camera.svg')" mode="aspectFit" /></view>
         </view>
       </view>
     </view>
@@ -29,7 +29,7 @@
       <view v-if="seg === 0">
         <!-- 周屿动态 -->
         <view class="post moment pad">
-          <image class="avatar" src="/static/figma/moments/bitmap_2.png" mode="aspectFill" />
+          <image class="avatar" :src="$asset('moments_bitmap_2.png')" mode="aspectFill" />
           <view class="post-body">
             <text class="author">周屿</text>
             <text class="post-text">说好就跑两圈。结果今天的云太好看，又多绕了三圈。</text>
@@ -39,12 +39,12 @@
             <view class="post-foot">
               <text class="time">12 分钟前</text>
               <view class="actions">
-                <view class="act" @tap="like('zhou')"><image class="act-ico" :src="liked.zhou ? '/static/figma/icon-heart-fill.svg' : '/static/figma/icon-heart.svg'" mode="aspectFit" /></view>
-                <view class="act" @tap="comment"><image class="act-ico" src="/static/figma/icon-comment.svg" mode="aspectFit" /></view>
+                <view class="act" @tap="like('zhou')"><image class="act-ico" :src="liked.zhou ? $asset('icon-heart-fill.svg') : $asset('icon-heart.svg')" mode="aspectFit" /></view>
+                <view class="act" @tap="comment"><image class="act-ico" :src="$asset('icon-comment.svg')" mode="aspectFit" /></view>
               </view>
             </view>
             <view class="comments">
-              <view class="cm"><image class="cm-ico" src="/static/figma/icon-heart.svg" mode="aspectFit" /><text class="cm-name">阿树</text></view>
+              <view class="cm"><image class="cm-ico" :src="$asset('icon-heart.svg')" mode="aspectFit" /><text class="cm-name">阿树</text></view>
               <text class="cm-body"><text class="cm-name">阿树</text>：第三张像电影！</text>
               <text class="cm-body"><text class="cm-name">周屿</text>：明天一起跑？</text>
             </view>
@@ -55,11 +55,11 @@
 
         <!-- 阿树动态 -->
         <view class="post moment pad">
-          <image class="avatar" src="/static/figma/moments/bitmap_6.png" mode="aspectFill" />
+          <image class="avatar" :src="$asset('moments_bitmap_6.png')" mode="aspectFill" />
           <view class="post-body">
             <text class="author">阿树</text>
             <text class="post-text">今晚吃面！小葱熬到这个颜色就刚好。</text>
-            <image class="single-img" src="/static/figma/moments/bitmap_7.png" mode="aspectFill" @tap="preview('/static/figma/moments/bitmap_7.png')" />
+            <image class="single-img" :src="$asset('bitmap_7.png')" mode="aspectFill" @tap="preview($asset('bitmap_7.png'))" />
           </view>
         </view>
 
@@ -67,27 +67,27 @@
 
         <!-- 小满 · 分享运动 -->
         <view class="post moment pad">
-          <image class="avatar" src="/static/img/avatar/a6.jpg" mode="aspectFill" />
+          <image class="avatar" :src="$asset('a6.jpg')" mode="aspectFill" />
           <view class="post-body">
             <text class="author">小满</text>
             <text class="post-text">坐了一下午，终于想起挪挪腿。</text>
             <view class="card-link" @tap="goExercise">
-              <image class="card-img" src="/static/figma/recommend/bitmap_5.png" mode="aspectFill" />
+              <image class="card-img" :src="$asset('recommend_bitmap_5.png')" mode="aspectFill" />
               <view class="card-meta">
                 <text class="card-sub">单个动作 · 3 分钟</text>
                 <text class="card-name">90/90 转髋</text>
               </view>
-              <image class="play-circle" src="/static/figma/icon-play-outline.svg" mode="aspectFit" />
+              <image class="play-circle" :src="$asset('icon-play-outline.svg')" mode="aspectFit" />
             </view>
             <view class="post-foot">
               <text class="time">昨天 18:07</text>
               <view class="actions">
-                <view class="act" @tap="like('manSport')"><image class="act-ico" :src="liked.manSport ? '/static/figma/icon-heart-fill.svg' : '/static/figma/icon-heart.svg'" mode="aspectFit" /></view>
-                <view class="act" @tap="comment"><image class="act-ico" src="/static/figma/icon-comment.svg" mode="aspectFit" /></view>
+                <view class="act" @tap="like('manSport')"><image class="act-ico" :src="liked.manSport ? $asset('icon-heart-fill.svg') : $asset('icon-heart.svg')" mode="aspectFit" /></view>
+                <view class="act" @tap="comment"><image class="act-ico" :src="$asset('icon-comment.svg')" mode="aspectFit" /></view>
               </view>
             </view>
             <view class="comments">
-              <view class="cm"><image class="cm-ico" src="/static/figma/icon-heart.svg" mode="aspectFit" /><text class="cm-name">阿树</text></view>
+              <view class="cm"><image class="cm-ico" :src="$asset('icon-heart.svg')" mode="aspectFit" /><text class="cm-name">阿树</text></view>
             </view>
           </view>
         </view>
@@ -96,23 +96,23 @@
 
         <!-- 阿树 · 分享音乐 -->
         <view class="post moment pad">
-          <image class="avatar" src="/static/figma/moments/bitmap_6.png" mode="aspectFill" />
+          <image class="avatar" :src="$asset('moments_bitmap_6.png')" mode="aspectFill" />
           <view class="post-body">
             <text class="author">阿树</text>
             <text class="post-text">每次洗菜都要放这首。</text>
             <view class="card-link music" @tap="openPlayer">
-              <image class="card-img" src="/static/figma/music/bitmap_5.png" mode="aspectFill" />
+              <image class="card-img" :src="$asset('music_bitmap_5.png')" mode="aspectFill" />
               <view class="card-meta">
                 <text class="card-name">草地上的星期天</text>
                 <text class="card-sub">小川和米粒</text>
               </view>
-              <image class="play-circle" src="/static/figma/icon-play-outline.svg" mode="aspectFit" />
+              <image class="play-circle" :src="$asset('icon-play-outline.svg')" mode="aspectFit" />
             </view>
             <view class="post-foot">
               <text class="time">昨天 17:30</text>
               <view class="actions">
-                <view class="act" @tap="like('ashuMusic')"><image class="act-ico" :src="liked.ashuMusic ? '/static/figma/icon-heart-fill.svg' : '/static/figma/icon-heart.svg'" mode="aspectFit" /></view>
-                <view class="act" @tap="comment"><image class="act-ico" src="/static/figma/icon-comment.svg" mode="aspectFit" /></view>
+                <view class="act" @tap="like('ashuMusic')"><image class="act-ico" :src="liked.ashuMusic ? $asset('icon-heart-fill.svg') : $asset('icon-heart.svg')" mode="aspectFit" /></view>
+                <view class="act" @tap="comment"><image class="act-ico" :src="$asset('icon-comment.svg')" mode="aspectFit" /></view>
               </view>
             </view>
           </view>
@@ -124,34 +124,34 @@
         <view class="rec-head pad">
           <view class="rec-title-wrap">
             <text class="rec-title">一起动动</text>
-            <image class="rays" src="/static/figma/icon-rays.svg" mode="aspectFit" />
+            <image class="rays" :src="$asset('icon-rays.svg')" mode="aspectFit" />
           </view>
-          <image class="rec-shoe" src="/static/img/3d/j2.png" mode="aspectFit" />
+          <image class="rec-shoe" :src="$asset('j2.png')" mode="aspectFit" />
         </view>
 
         <!-- 周屿推荐 -->
         <view class="post moment pad">
-          <image class="avatar" src="/static/figma/recommend/bitmap_2.png" mode="aspectFill" />
+          <image class="avatar" :src="$asset('recommend_bitmap_2.png')" mode="aspectFill" />
           <view class="post-body">
             <text class="author">周屿</text>
             <text class="post-text">跑完顺手练这一组，十二分钟正好。</text>
             <view class="card-link" @tap="goRoutine">
-              <image class="card-img" src="/static/figma/recommend/bitmap_3.png" mode="aspectFill" />
+              <image class="card-img" :src="$asset('recommend_bitmap_3.png')" mode="aspectFill" />
               <view class="card-meta">
                 <text class="card-sub">训练项目 · 12 分钟</text>
                 <text class="card-name">髋部灵活性</text>
               </view>
-              <image class="play-circle" src="/static/figma/icon-play-outline.svg" mode="aspectFit" />
+              <image class="play-circle" :src="$asset('icon-play-outline.svg')" mode="aspectFit" />
             </view>
             <view class="post-foot">
               <text class="time">25 分钟前</text>
               <view class="actions">
-                <view class="act" @tap="like('zhou2')"><image class="act-ico" :src="liked.zhou2 ? '/static/figma/icon-heart-fill.svg' : '/static/figma/icon-heart.svg'" mode="aspectFit" /></view>
-                <view class="act" @tap="comment"><image class="act-ico" src="/static/figma/icon-comment.svg" mode="aspectFit" /></view>
+                <view class="act" @tap="like('zhou2')"><image class="act-ico" :src="liked.zhou2 ? $asset('icon-heart-fill.svg') : $asset('icon-heart.svg')" mode="aspectFit" /></view>
+                <view class="act" @tap="comment"><image class="act-ico" :src="$asset('icon-comment.svg')" mode="aspectFit" /></view>
               </view>
             </view>
             <view class="comments">
-              <view class="cm"><image class="cm-ico" src="/static/figma/icon-heart.svg" mode="aspectFit" /><text class="cm-name">小满、阿树</text></view>
+              <view class="cm"><image class="cm-ico" :src="$asset('icon-heart.svg')" mode="aspectFit" /><text class="cm-name">小满、阿树</text></view>
               <text class="cm-body"><text class="cm-name">阿树</text>：已加入周四的计划。</text>
             </view>
           </view>
@@ -161,27 +161,27 @@
 
         <!-- 阿树推荐 -->
         <view class="post moment pad">
-          <image class="avatar" src="/static/figma/recommend/bitmap_4.png" mode="aspectFill" />
+          <image class="avatar" :src="$asset('recommend_bitmap_4.png')" mode="aspectFill" />
           <view class="post-body">
             <text class="author">阿树</text>
             <text class="post-text">最近最爱这个转髋动作。左右都慢慢来，我给它配了三分钟的歌。</text>
             <view class="card-link" @tap="goExercise">
-              <image class="card-img" src="/static/figma/recommend/bitmap_5.png" mode="aspectFill" />
+              <image class="card-img" :src="$asset('recommend_bitmap_5.png')" mode="aspectFill" />
               <view class="card-meta">
                 <text class="card-sub">单个动作 · 3 分钟</text>
                 <text class="card-name">90/90 转髋</text>
               </view>
-              <image class="play-circle" src="/static/figma/icon-play-outline.svg" mode="aspectFit" />
+              <image class="play-circle" :src="$asset('icon-play-outline.svg')" mode="aspectFit" />
             </view>
             <view class="post-foot">
               <text class="time">1 小时前</text>
               <view class="actions">
-                <view class="act" @tap="like('ashu')"><image class="act-ico" :src="liked.ashu ? '/static/figma/icon-heart-fill.svg' : '/static/figma/icon-heart.svg'" mode="aspectFit" /></view>
-                <view class="act" @tap="comment"><image class="act-ico" src="/static/figma/icon-comment.svg" mode="aspectFit" /></view>
+                <view class="act" @tap="like('ashu')"><image class="act-ico" :src="liked.ashu ? $asset('icon-heart-fill.svg') : $asset('icon-heart.svg')" mode="aspectFit" /></view>
+                <view class="act" @tap="comment"><image class="act-ico" :src="$asset('icon-comment.svg')" mode="aspectFit" /></view>
               </view>
             </view>
             <view class="comments">
-              <view class="cm"><image class="cm-ico" src="/static/figma/icon-heart.svg" mode="aspectFit" /><text class="cm-name">周屿</text></view>
+              <view class="cm"><image class="cm-ico" :src="$asset('icon-heart.svg')" mode="aspectFit" /><text class="cm-name">周屿</text></view>
             </view>
           </view>
         </view>
@@ -195,6 +195,7 @@
 </template>
 
 <script>
+import { asset } from '@/common/config'
 export default {
   name: 'moments',
   data() {
@@ -202,12 +203,12 @@ export default {
       seg: 0,
       statusBarHeight: 20,
       // 个人背景图：替换此路径即可换封面
-      cover: '/static/figma/moments/sea-photo.png',
+      cover: asset('sea-photo.png'),
       liked: { zhou: false, zhou2: true, ashu: false, manSport: false, ashuMusic: false },
       runImgs: [
-        '/static/figma/moments/bitmap_3.png',
-        '/static/figma/moments/bitmap_4.png',
-        '/static/figma/moments/bitmap_5.png'
+        asset('moments_bitmap_3.png'),
+        asset('moments_bitmap_4.png'),
+        asset('moments_bitmap_5.png')
       ]
     }
   },
@@ -217,7 +218,7 @@ export default {
     this.$emit('seg-change', this.seg)
   },
   methods: {
-    bg() { return this.seg === 0 ? '/static/figma/moments/bg-white.png' : '/static/figma/social-bg.png' },
+    bg() { return this.seg === 0 ? asset('bg-white.png') : asset('social-bg.png') },
     setSeg(i) {
       this.seg = i
       this.$emit('bg-change', this.bg())

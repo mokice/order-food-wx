@@ -4,12 +4,12 @@
       <!-- 顶部标题 + 设置（与音乐页同尺寸同位置，右侧留微信胶囊） -->
       <view class="head pad">
         <text class="title">我的</text>
-        <view class="setting glass" @tap="goEdit"><image class="setting-ico" src="/static/figma/icon-sliders.svg" mode="aspectFit" /></view>
+        <view class="setting glass" @tap="goEdit"><image class="setting-ico" :src="$asset('icon-sliders.svg')" mode="aspectFit" /></view>
       </view>
 
       <!-- 用户资料 -->
       <view class="profile pad" @tap="goProfile">
-        <image class="avatar" src="/static/figma/me/bitmap_1.png" mode="aspectFill" />
+        <image class="avatar" :src="$asset('bitmap_1.png')" mode="aspectFill" />
         <view class="profile-meta">
           <text class="name">{{ user.name }}</text>
           <text class="bio">{{ user.bio }}</text>
@@ -24,14 +24,14 @@
             <text class="stat-label">爱心值</text>
             <text class="stat-num">{{ user.love }}</text>
           </view>
-          <image class="stat-heart" src="/static/img/3d/j1.png" mode="aspectFit" />
+          <image class="stat-heart" :src="$asset('j1.png')" mode="aspectFit" />
         </view>
         <view class="stat-card" @tap="goWeek">
           <view class="stat-text">
             <text class="stat-label">本周运动</text>
             <view class="stat-line"><text class="stat-num">67</text><text class="stat-unit">分钟</text></view>
           </view>
-          <image class="stat-shoe" src="/static/img/3d/j2.png" mode="aspectFit" />
+          <image class="stat-shoe" :src="$asset('j2.png')" mode="aspectFit" />
         </view>
       </view>
 
@@ -51,6 +51,7 @@
 </template>
 
 <script>
+import { asset } from '@/common/config'
 import { user } from '@/common/data.js'
 
 export default {
@@ -59,11 +60,11 @@ export default {
     return {
       user,
       menu: [
-        { label: '编辑个人资料', icon: '/static/figma/icon-user.svg', action: () => this.todo('编辑个人资料') },
-        { label: '点餐记录', icon: '/static/figma/icon-calendar.svg', action: () => this.todo('点餐记录') },
-        { label: '我喜欢的菜', icon: '/static/figma/icon-soup.svg', extra: '3 道', action: () => this.todo('我喜欢的菜') },
-        { label: '我的歌单', icon: '/static/figma/icon-headphones.svg', action: () => this.todo('我的歌单') },
-        { label: '运动周计划', icon: '/static/figma/icon-activity.svg', action: () => this.todo('运动周计划') }
+        { label: '编辑个人资料', icon: asset('icon-user.svg'), action: () => this.todo('编辑个人资料') },
+        { label: '点餐记录', icon: asset('icon-calendar.svg'), action: () => this.todo('点餐记录') },
+        { label: '我喜欢的菜', icon: asset('icon-soup.svg'), extra: '3 道', action: () => this.todo('我喜欢的菜') },
+        { label: '我的歌单', icon: asset('icon-headphones.svg'), action: () => this.todo('我的歌单') },
+        { label: '运动周计划', icon: asset('icon-activity.svg'), action: () => this.todo('运动周计划') }
       ]
     }
   },
