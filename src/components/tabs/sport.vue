@@ -130,8 +130,8 @@ export default {
 .pad { padding-left: $gutter; padding-right: $gutter; }
 .glass { background: rgba(255,255,255,.68); border: 1rpx solid rgba(255,255,255,.9); backdrop-filter: blur(19px) saturate(155%); }
 
-.head { display: flex; align-items: center; justify-content: space-between; padding-top: 8rpx; }
-.title { font-size: 40rpx; font-weight: 900; color: $ink; letter-spacing: -1rpx; }
+.head { display: flex; align-items: center; justify-content: space-between; padding-top: 2rpx; }
+.title { font-size: 40rpx; font-weight: 900; color: $ink; letter-spacing: -1rpx; line-height: 40rpx;}
 .balance { display: flex; align-items: center; gap: 8rpx; height: 64rpx; padding: 0 20rpx; border-radius: $r-pill;margin-right: 159rpx; }
 .heart-icon { width: 40rpx; height: 40rpx; }
 .balance-num { font-size: 34rpx; font-weight: 800; color: $ink; font-family: Arial; }
@@ -146,7 +146,7 @@ export default {
 .burn { margin-top: 22rpx; font-size: 25rpx; color: $ink-soft; }
 .burn-num { font-weight: 800; color: $ink; font-family: Arial; }
 /* 鞋子模块：整体定位在概览右上，移动时只调 .shoe-wrap 的 top/right */
-.shoe-wrap { position: absolute; top: -13rpx; right: 43rpx; width: 320rpx; height: 320rpx; }
+.shoe-wrap { position: absolute; top: -2rpx; right: 43rpx; width: 320rpx; height: 320rpx; }
 .shoe { width: 320rpx; height: 320rpx; transform: skewX(5deg); }
 .shoe-sparkle { position: absolute; top: 11rpx; right: 72rpx; width: 66rpx; height: 66rpx; z-index: 2; }
 
@@ -175,7 +175,7 @@ export default {
 .today-tag { display: block; font-size: 24rpx; font-weight: 900; color: $lime; font-family: Arial; letter-spacing: 1rpx; text-transform: uppercase; }
 .today-name { display: block; margin-top: 8rpx; font-size: 46rpx; font-weight: 900; letter-spacing: -1rpx; }
 .today-meta { display: block; margin-top: 8rpx; font-size: 24rpx; opacity: .9; }
-.today-go { position: absolute; right: 28rpx; bottom: 28rpx; width: 84rpx; height: 84rpx; border-radius: 50%; background: $lime; display: flex; align-items: center; justify-content: center; }
+.today-go { position: absolute; right: 63rpx; bottom: 42rpx; width: 84rpx; height: 84rpx; border-radius: 50%; background: $lime; display: flex; align-items: center; justify-content: center; }
 .arrow { font-size: 44rpx; font-weight: 700; color: $ink; line-height: 1; }
 
 .routine-list { display: flex; flex-direction: column; }

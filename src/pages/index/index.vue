@@ -2,6 +2,7 @@
   <ui-page
     :bg="bg"
     :bgs="allBgs"
+    :extend-top="extendTop"
     :show-tabbar="true"
     :tab-current="current"
     @tab-change="onTabChange"
@@ -10,7 +11,7 @@
     <home v-show="current === 0" @role-change="onHomeRole" />
     <sport v-show="current === 1" />
     <music v-show="current === 2" />
-    <moments v-show="current === 3" @bg-change="onMomentsBg" />
+    <moments v-show="current === 3" @bg-change="onMomentsBg" @seg-change="onMomentsSeg" />
     <me v-show="current === 4" />
   </ui-page>
 </template>
@@ -37,9 +38,11 @@ export default {
     return {
       current: 0,
       homeRole: 'diner',
+      extendTop: false,
+      momentsSeg: 0,
       momentsBg: BG[3],
       // 所有背景一次预加载，切换只淡入淡出，避免闪白
-      allBgs: [...new Set([...BG, '/static/figma/chef-bg.png'])]
+      allBgs: [...new Set([...BG, '/static/figma/chef-bg.png', '/static/figma/moments/bg-white.png'])]
     }
   },
   computed: {
@@ -50,9 +53,14 @@ export default {
     }
   },
   methods: {
-    onTabChange(i) { this.current = i },
+    onTabChange(i) {
+      this.current = i
+      // 圈子页整体延伸：切朋友圈/推荐圈时 ui-body 几何不变，避免状态栏跳变闪动
+      this.extendTop = (i === 3)
+    },
     onHomeRole(r) { this.homeRole = r },
-    onMomentsBg(b) { this.momentsBg = b }
+    onMomentsBg(b) { this.momentsBg = b },
+    onMomentsSeg(v) { this.momentsSeg = v }
   }
 }
 </script>

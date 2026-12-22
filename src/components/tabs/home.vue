@@ -80,7 +80,7 @@
             <view class="tile-bottom">
               <view class="tile-love">
                 <image class="heart-icon-sm" src="/static/img/3d/j1.png"  style="margin-right: 5rpx;"/>
-                <text>{{ food.love }}</text>
+                <text style="line-height: 33rpx;">{{ food.love }}</text>
               </view>
               <view class="tile-add" @tap.stop="addToBasket(food.id)"><text class="plus">+</text></view>
             </view>

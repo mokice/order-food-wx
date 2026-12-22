@@ -1,10 +1,10 @@
 <template>
   <view class="page">
     <view class="scroll">
-      <!-- 顶部标题 + 设置 -->
+      <!-- 顶部标题 + 设置（与音乐页同尺寸同位置，右侧留微信胶囊） -->
       <view class="head pad">
         <text class="title">我的</text>
-        <view class="setting glass" @tap="goEdit"><text class="setting-ico">⚙</text></view>
+        <view class="setting glass" @tap="goEdit"><image class="setting-ico" src="/static/figma/icon-sliders.svg" mode="aspectFit" /></view>
       </view>
 
       <!-- 用户资料 -->
@@ -36,7 +36,7 @@
       </view>
 
       <!-- 功能列表 -->
-      <view class="menu pad">
+      <view class="menu">
         <view v-for="item in menu" :key="item.label" class="menu-row" @tap="item.action">
           <image class="menu-ico" :src="item.icon" mode="aspectFit" />
           <text class="menu-label">{{ item.label }}</text>
@@ -45,7 +45,6 @@
         </view>
       </view>
 
-      <view class="switch-account pad" @tap="switchAccount">切换微信账号</view>
       <view class="bottom-space"></view>
     </view>
   </view>
@@ -73,8 +72,7 @@ export default {
     goEdit() { this.todo('编辑个人资料') },
     goProfile() { this.todo('个人主页') },
     goWallet() { this.todo('爱心明细') },
-    goWeek() { this.todo('运动周计划') },
-    switchAccount() { uni.showToast({ title: '切换微信账号（待实现）', icon: 'none' }) }
+    goWeek() { this.todo('运动周计划') }
   }
 }
 </script>
@@ -86,10 +84,10 @@ export default {
 .pad { padding-left: $gutter; padding-right: $gutter; }
 .glass { background: rgba(255,255,255,.68); border: 1rpx solid rgba(255,255,255,.9); backdrop-filter: blur(19px) saturate(155%); }
 
-.head { display: flex; align-items: center; justify-content: space-between; padding-top: 20rpx; }
-.title { font-size: 40rpx; font-weight: 900; color: $ink; letter-spacing: -1rpx; }
+.head { display: flex; align-items: center; justify-content: space-between;  padding-right: 192rpx; }
+.title { font-size: 40rpx; font-weight: 900; color: $ink; letter-spacing: -1rpx; line-height: 40rpx; }
 .setting { width: 66rpx; height: 66rpx; border-radius: 50%; display: grid; place-items: center; }
-.setting-ico { font-size: 34rpx; color: $ink; }
+.setting-ico { width: 34rpx; height: 34rpx; }
 
 .profile { display: flex; align-items: center; gap: 26rpx; margin-top: 36rpx; }
 .avatar { flex: none; width: 140rpx; height: 140rpx; border-radius: 50%; }
@@ -105,10 +103,11 @@ export default {
 .stat-num { display: block; margin-top: 14rpx; font-size: 62rpx; font-weight: 900; color: $ink; font-family: Arial; line-height: 1; }
 .stat-line { display: flex; align-items: baseline; gap: 6rpx; margin-top: 14rpx; }
 .stat-unit { font-size: 23rpx; font-weight: 700; color: $ink; }
-.stat-heart { position: absolute; right: 10rpx; bottom: 18rpx; width: 120rpx; height: 120rpx; z-index: 1; }
-.stat-shoe { position: absolute; right: -14rpx; bottom: 6rpx; width: 148rpx; height: 148rpx; z-index: 1; }
+/* 爱心与鞋子：倾斜并缩小，探出卡片一角 */
+.stat-heart { position: absolute; right: 12rpx; bottom: 14rpx; width: 120rpx; height: 120rpx; z-index: 1; transform: rotate(-12deg); }
+.stat-shoe { position: absolute; right: 6rpx; bottom: 12rpx; width: 130rpx; height: 130rpx; z-index: 1; transform: rotate(-14deg); }
 
-.menu { margin-top: 34rpx; padding-top: 10rpx; padding-bottom: 10rpx; border-radius: 42rpx; background: rgba(255,255,255,.85); border: 1rpx solid rgba(255,255,255,.95); box-shadow: 0 10rpx 30rpx rgba(60,90,80,.05); }
+.menu { margin: 34rpx $gutter 0; padding-top: 10rpx; padding-bottom: 10rpx; border-radius: 42rpx; background: rgba(255,255,255,.85); border: 1rpx solid rgba(255,255,255,.95); box-shadow: 0 10rpx 30rpx rgba(60,90,80,.05); }
 .menu-row { display: flex; align-items: center; gap: 22rpx; height: 114rpx; padding: 0 28rpx; border-bottom: 1rpx solid rgba(26,21,33,.06); }
 .menu-row:last-child { border-bottom: none; }
 .menu-ico { flex: none; width: 42rpx; height: 42rpx; }
@@ -116,6 +115,5 @@ export default {
 .menu-extra { font-size: 25rpx; color: $muted; }
 .menu-arrow { font-size: 38rpx; color: $ink; font-weight: 300; }
 
-.switch-account { margin-top: 40rpx; text-align: center; font-size: 28rpx; font-weight: 700; color: $ink; }
 .bottom-space { height: 180rpx; }
 </style>

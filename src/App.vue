@@ -14,12 +14,12 @@ page {
   background: #FCFCF8;
 }
 
-/* 原生 tabBar 磨砂玻璃背景（H5 生效） */
+/* tabBar 磨砂玻璃背景（H5 生效） */
 .uni-tabbar {
-  background: rgba(255,253,248,.62) !important;
+  background: rgba(255,253,248,.86) !important;
   backdrop-filter: blur(24px) saturate(160%);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border-top: 1rpx solid rgba(255,255,255,.7) !important;
+  border-top: none !important;
 }
 .uni-tabbar__bd { background: transparent !important; }
 .uni-tabbar__item { z-index: 1; position: relative; }

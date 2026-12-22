@@ -1,6 +1,6 @@
 <template>
   <view class="ui-page">
-    <!-- 背景图铺满整页底层：所有背景一次性预加载，靠 opacity 切换，避免切页闪白 -->
+    <!-- 背景图铺满整页底层：所有背景一次性预加载，瞬时切换可见性，避免交叉淡入淡出透底白闪 -->
     <image
       v-for="b in bgLayers"
       :key="b"
@@ -11,7 +11,7 @@
     />
 
     <!-- 顶部区域：状态栏 + 标题栏（背景透明，由底层统一透出） -->
-    <view class="ui-top" :style="topStyle">
+    <view class="ui-top" :class="{ 'ui-top-extend': extendTop }" :style="topStyle">
       <!-- 状态栏占位：高度实测，不放内容 -->
       <view class="ui-status" :style="{ height: statusBarHeight + 'px' }"></view>
 
@@ -55,6 +55,8 @@ export default {
     bgs: { type: Array, default: () => [] },
     // 顶部背景纯色（无 bg 时用）
     bgColor: { type: String, default: '#FCFCF8' },
+    // 内容延伸到状态栏：ui-body 从屏幕顶部开始，供页头图片等突破状态栏裁切
+    extendTop: { type: Boolean, default: false },
     // 是否显示底部导航栏
     showTabbar: { type: Boolean, default: false },
     // 底部导航当前选中索引
@@ -71,8 +73,10 @@ export default {
   computed: {
     // 待渲染的背景层：优先用 bgs（全部预加载），否则退回单张 bg
     bgLayers() {
-      if (this.bgs && this.bgs.length) return this.bgs
-      return this.bg ? [this.bg] : []
+      const list = this.bgs && this.bgs.length ? [...this.bgs] : []
+      // 当前 bg 不在预加载列表里时也加入，保证动态切换的背景能渲染
+      if (this.bg && !list.includes(this.bg)) list.push(this.bg)
+      return list
     },
     // 红线位置 = 状态栏高度 + 标题栏高度（无 title 则只有状态栏）
     topHeight() {
@@ -88,6 +92,10 @@ export default {
     },
     bodyStyle() {
       const padBottom = this.showTabbar ? '124rpx' : '0'
+      // extendTop：正文从屏幕顶部开始，页头内容可覆盖状态栏区域
+      if (this.extendTop) {
+        return `margin-top:0;height:100vh;padding-bottom:${padBottom};box-sizing:border-box`
+      }
       return `margin-top:${this.topHeight}px;height:calc(100vh - ${this.topHeight}px);padding-bottom:${padBottom};box-sizing:border-box`
     }
   },
@@ -118,7 +126,10 @@ export default {
 <style scoped>
 .ui-page { min-height: 100vh; background: transparent; }
 .ui-top { position: fixed; top: 0; left: 0; right: 0; z-index: 100; overflow: hidden; }
-.ui-bg { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .28s ease; }
+/* 内容延伸到状态栏时：顶部层不拦截点击、不绘制磨砂，让页头图片与按钮可见可点 */
+.ui-top-extend { pointer-events: none; background: transparent !important; border-bottom: none !important; box-shadow: none !important; }
+/* 背景瞬时切换：所有层常驻预加载，只切 opacity，无过渡避免半透明中间态透出底色 */
+.ui-bg { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; z-index: 0; pointer-events: none; opacity: 0; }
 .ui-bg-on { opacity: 1; }
 .ui-status { position: relative; z-index: 1; }
 .ui-nav {
