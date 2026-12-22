@@ -1,0 +1,8 @@
+{
+  "name": "prototype-to-uniapp",
+  "displayName": "原型转 uni-app 页面",
+  "version": "1.0.0",
+  "description": "把微信小程序高保真原型还原为 uni-app/Vue 页面，先拆解后编码，每步确认。支持变形字体图片化，Figma MCP 待接入。",
+  "source": "user-provided workflow",
+  "triggers": ["原型转代码", "设计稿转 uni-app", "还原小程序页面", "拆解清单", "prototype to code"]
+}

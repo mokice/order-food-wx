@@ -9,7 +9,6 @@ unpackage/
 设计稿/
 
 # IDE / 本地配置
-.codebuddy/
 .hbuilderx/
 .idea/
 .vscode/
