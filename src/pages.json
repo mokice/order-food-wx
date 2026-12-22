@@ -1,0 +1,32 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "碰个饭",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/preview/preview",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "预览"
+      }
+    },
+    {
+      "path": "pages/preview2/preview2",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "预览2"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#FCFCF8",
+    "backgroundColor": "#FCFCF8",
+    "backgroundTextStyle": "light"
+  }
+}

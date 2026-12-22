@@ -1,0 +1,31 @@
+/* ========== 设计令牌 · rpx = px × 750 / 390 ≈ 1.923 ========== */
+/* 颜色（来自 Figma + ui.css + 拆解清单） */
+$ink: #191B20;          // 墨黑：主文字/主按钮
+$ink-soft: #4E5752;     // 次级文字
+$lime: #CDFF52;         // 荧光绿：CTA/选中态
+$pink: #FF499F;         // 爱心/喜欢
+$coral: #FB5D36;        // 珊瑚红：手绘线条/连续打卡星
+$purple: #AF94FF;       // 淡紫：推荐圈下划线/耳机
+$paper: #FCFCF8;        // 米白背景
+$muted: #8A8A8A;
+$white: #FFFFFF;
+$glass: rgba(255,255,255,0.72);
+$glass-border: rgba(255,255,255,0.9);
+
+/* 间距（gutter 20px ≈ 38rpx） */
+$gutter: 38rpx;
+$s1: 8rpx; $s2: 16rpx; $s3: 24rpx; $s4: 38rpx; $s6: 58rpx; $s8: 77rpx;
+
+/* 圆角（24px≈46rpx / 40px≈77rpx / 32px≈62rpx） */
+$r-card: 46rpx;
+$r-pill: 999rpx;
+$r-hero: 50rpx 112rpx 50rpx 50rpx;  // 26 58 26 26 px
+
+/* 字号（按 px × 1.923 换算 rpx） */
+$fs-display: 58rpx;   // 30px
+$fs-title-lg: 52rpx;  // 27px
+$fs-title: 38rpx;     // 20px
+$fs-body: 33rpx;      // 17px
+$fs-sub: 29rpx;       // 15px
+$fs-caption: 25rpx;   // 13px
+$fs-micro: 23rpx;     // 12px
