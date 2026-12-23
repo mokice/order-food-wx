@@ -82,6 +82,7 @@
           <text class="routine-arrow">›</text>
         </view>
       </view>
+      <ui-empty v-if="!routines.length" text="还没有训练项目" />
       <view class="bottom-space"></view>
     </view>
   </view>
@@ -91,9 +92,11 @@
 import { asset } from '@/common/config'
 import { user } from '@/common/data.js'
 import { TABS } from '@/common/tab-mixin.js'
+import UiEmpty from '@/components/ui-empty.vue'
 
 export default {
   name: 'sport',
+  components: { UiEmpty },
   data() {
     return {
       user,
@@ -114,12 +117,12 @@ export default {
     }
   },
   methods: {
-    goWallet() { uni.showToast({ title: '爱心明细（待实现）', icon: 'none' }) },
-    goWeek() { uni.showToast({ title: '一周运动计划（待实现）', icon: 'none' }) },
+    goWallet() { uni.navigateTo({ url: '/pages/wallet/wallet' }) },
+    goWeek() { uni.navigateTo({ url: '/pages/week/week' }) },
     goRecommend() { this.$emit('go-recommend', TABS[3].key) },
-    goRoutine() { uni.showToast({ title: '训练大项（待实现）', icon: 'none' }) },
-    goRoutineItem(item) { uni.showToast({ title: `${item.name}（待实现）`, icon: 'none' }) },
-    goArrange() { uni.showToast({ title: '安排训练（待实现）', icon: 'none' }) }
+    goRoutine() { uni.navigateTo({ url: '/pages/routine/routine' }) },
+    goRoutineItem(item) { uni.navigateTo({ url: '/pages/exercise/exercise?name=' + encodeURIComponent(item.name) }) },
+    goArrange() { uni.navigateTo({ url: '/pages/week/week' }) }
   }
 }
 </script>

@@ -70,9 +70,9 @@ export default {
   },
   methods: {
     todo(t) { uni.showToast({ title: `${t}（待实现）`, icon: 'none' }) },
-    goEdit() { this.todo('编辑个人资料') },
-    goProfile() { this.todo('个人主页') },
-    goWallet() { this.todo('爱心明细') },
+    goEdit() { uni.navigateTo({ url: '/pages/edit/edit' }) },
+    goProfile() { uni.navigateTo({ url: '/pages/profile/profile' }) },
+    goWallet() { uni.navigateTo({ url: '/pages/wallet/wallet' }) },
     goWeek() { this.todo('运动周计划') }
   }
 }

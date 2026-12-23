@@ -9,18 +9,92 @@
       }
     },
     {
-      "path": "pages/preview/preview",
-      "style": {
-        "navigationStyle": "custom",
-        "navigationBarTitleText": "预览"
-      }
+      "path": "pages/search/search",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "搜索菜品" }
     },
     {
-      "path": "pages/preview2/preview2",
-      "style": {
-        "navigationStyle": "custom",
-        "navigationBarTitleText": "预览2"
-      }
+      "path": "pages/dish/dish",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "菜品详情" }
+    },
+    {
+      "path": "pages/cart/cart",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "确认点餐" }
+    },
+    {
+      "path": "pages/ordered/ordered",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "点餐成功" }
+    },
+    {
+      "path": "pages/pick/pick",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "菜品库" }
+    },
+    {
+      "path": "pages/upload-dish/upload-dish",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "上传菜品" }
+    },
+    {
+      "path": "pages/taste-options/taste-options",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "口味偏好" }
+    },
+    {
+      "path": "pages/wallet/wallet",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "我的爱心" }
+    },
+    {
+      "path": "pages/week/week",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "周计划" }
+    },
+    {
+      "path": "pages/routine/routine",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "训练项目" }
+    },
+    {
+      "path": "pages/exercise/exercise",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "动作详情" }
+    },
+    {
+      "path": "pages/timer/timer",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "跟练计时" }
+    },
+    {
+      "path": "pages/done/done",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "打卡完成" }
+    },
+    {
+      "path": "pages/daily/daily",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "每日推荐" }
+    },
+    {
+      "path": "pages/lists/lists",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "我的歌单" }
+    },
+    {
+      "path": "pages/playlist/playlist",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "歌单" }
+    },
+    {
+      "path": "pages/player/player",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "正在播放" }
+    },
+    {
+      "path": "pages/lyrics/lyrics",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "歌词" }
+    },
+    {
+      "path": "pages/share/share",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "发布动态" }
+    },
+    {
+      "path": "pages/profile/profile",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "个人主页" }
+    },
+    {
+      "path": "pages/edit/edit",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "编辑个人资料" }
+    },
+    {
+      "path": "pages/login/login",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "微信登录" }
     }
   ],
   "globalStyle": {

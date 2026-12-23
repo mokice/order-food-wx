@@ -42,6 +42,7 @@
         <text class="pl-name">{{ p.name }}</text>
       </view>
     </view>
+    <ui-empty v-if="!playlists.length" text="还没有歌单" />
 
     <!-- 最近听过 -->
     <view class="section pad">
@@ -57,14 +58,17 @@
         <text class="more" @tap.stop="moreRecent(r)">•••</text>
       </view>
     </view>
+    <ui-empty v-if="!recents.length" text="还没有听过歌曲" />
     <view class="bottom-space"></view>
   </view>
 </template>
 
 <script>
 import { asset } from '@/common/config'
+import UiEmpty from '@/components/ui-empty.vue'
 export default {
   name: 'music',
+  components: { UiEmpty },
   data() {
     return {
       daily: { date: '06 / 18　星期四', name: '每日推荐', img: asset('cover0.jpg') },
@@ -81,10 +85,10 @@ export default {
     }
   },
   methods: {
-    playDaily() { uni.showToast({ title: '播放每日推荐', icon: 'none' }) },
-    openPlaylist(p) { uni.showToast({ title: `${p.name}（待实现）`, icon: 'none' }) },
-    openSong(r) { uni.showToast({ title: `播放 ${r.name}（待实现）`, icon: 'none' }) },
-    goLists() { uni.showToast({ title: '我的歌单（待实现）', icon: 'none' }) },
+    playDaily() { uni.navigateTo({ url: '/pages/daily/daily' }) },
+    openPlaylist(p) { uni.navigateTo({ url: `/pages/playlist/playlist?name=${encodeURIComponent(p.name)}` }) },
+    openSong(r) { uni.navigateTo({ url: `/pages/player/player?name=${encodeURIComponent(r.name)}` }) },
+    goLists() { uni.navigateTo({ url: '/pages/lists/lists' }) },
     moreRecent(r) { uni.showToast({ title: `${r.name} · 更多操作（待实现）`, icon: 'none' }) }
   }
 }

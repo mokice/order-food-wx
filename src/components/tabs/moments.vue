@@ -226,11 +226,11 @@ export default {
     },
     like(k) { this.liked[k] = !this.liked[k] },
     comment() { uni.showToast({ title: '评论（待实现）', icon: 'none' }) },
-    share() { uni.showToast({ title: '发布动态（待实现）', icon: 'none' }) },
+    share() { uni.navigateTo({ url: '/pages/share/share' }) },
     preview(src) { uni.previewImage({ urls: [src] }) },
     goRoutine() { uni.showToast({ title: '训练大项（待实现）', icon: 'none' }) },
     goExercise() { uni.showToast({ title: '90/90 转髋（待实现）', icon: 'none' }) },
-    openPlayer() { uni.showToast({ title: '播放与歌词（待实现）', icon: 'none' }) }
+    openPlayer() { uni.navigateTo({ url: '/pages/player/player' }) }
   }
 }
 </script>

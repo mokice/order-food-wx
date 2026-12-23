@@ -15,12 +15,13 @@
       <!-- 状态栏占位：高度实测，不放内容 -->
       <view class="ui-status" :style="{ height: statusBarHeight + 'px' }"></view>
 
-      <!-- 标题栏（有 title 才渲染，模拟官方导航栏） -->
-      <view v-if="title" class="ui-nav" :style="{ height: navHeight + 'px' }">
+      <!-- 标题栏：有 title 或需要返回按钮时渲染；title 为空时只显示左上角返回按钮 -->
+      <view v-if="title || showBack" class="ui-nav" :class="{ 'ui-nav-back': showBack && title }" :style="{ height: navHeight + 'px' }">
         <view v-if="showBack" class="ui-back" @tap="onBack">
           <image class="ui-back-ico" :src="$asset('icon-chevron-right.svg')" mode="aspectFit" />
         </view>
-        <text class="ui-title">{{ title }}</text>
+        <text v-if="title" class="ui-title">{{ title }}</text>
+        <view class="ui-nav-right"><slot name="nav-right" /></view>
       </view>
     </view>
 
@@ -35,11 +36,15 @@
       :current="tabCurrent"
       @change="onTabChange"
     />
+
+    <!-- 浮层插槽：置于 scroll-view 之外，避免小程序 touchmove 穿透导致底层滚动 -->
+    <slot name="overlay" />
   </view>
 </template>
 
 <script>
 import MyTabbar from '@/components/my-tabbar.vue'
+import { backTo } from '@/common/nav.js'
 
 export default {
   name: 'UiPage',
@@ -49,6 +54,8 @@ export default {
     title: { type: String, default: '' },
     // 是否显示返回按钮
     showBack: { type: Boolean, default: false },
+    // 返回目标路由：不传则默认返回上一级（navigateBack），传了则 reLaunch 到指定路由
+    backUrl: { type: String, default: '' },
     // 背景图：覆盖状态栏 + 标题栏区域
     bg: { type: String, default: '' },
     // 全部候选背景：一次性预加载，切换时只改 opacity，不重新加载
@@ -78,8 +85,12 @@ export default {
       if (this.bg && !list.includes(this.bg)) list.push(this.bg)
       return list
     },
-    // 红线位置 = 状态栏高度 + 标题栏高度（无 title 则只有状态栏）
+    // 顶部层高度：有 title 或 showBack 时容纳标题栏/返回按钮
     topHeight() {
+      return this.statusBarHeight + ((this.title || this.showBack) ? this.navHeight : 0)
+    },
+    // 正文起点：只有真实标题才占正文高度；仅返回按钮时浮在内容上方，不撑下正文
+    bodyTop() {
       return this.statusBarHeight + (this.title ? this.navHeight : 0)
     },
     topStyle() {
@@ -96,7 +107,7 @@ export default {
       if (this.extendTop) {
         return `margin-top:0;height:100vh;padding-bottom:${padBottom};box-sizing:border-box`
       }
-      return `margin-top:${this.topHeight}px;height:calc(100vh - ${this.topHeight}px);padding-bottom:${padBottom};box-sizing:border-box`
+      return `margin-top:${this.bodyTop}px;height:calc(100vh - ${this.bodyTop}px);padding-bottom:${padBottom};box-sizing:border-box`
     }
   },
   created() {
@@ -115,9 +126,10 @@ export default {
       this.$emit('tab-change', i)
     },
     onBack() {
+      if (this.backUrl) return backTo(this.backUrl)
       const pages = getCurrentPages()
       if (pages.length > 1) uni.navigateBack()
-      else uni.reLaunch({ url: '/pages/index/index' })
+      else backTo('/pages/index/index')
     }
   }
 }
@@ -134,13 +146,16 @@ export default {
 .ui-status { position: relative; z-index: 1; }
 .ui-nav {
   position: relative; z-index: 1;
-  display: flex; align-items: center; justify-content: center;
+  display: flex; align-items: center; justify-content: flex-start;
+  padding-left: 20px;
 }
+.ui-nav-back { padding-left: 52px; }
 .ui-back {
   position: absolute; left: 6px; top: 0; bottom: 0;
   width: 48px; display: flex; align-items: center; justify-content: center;
 }
 .ui-back-ico { width: 30px; height: 30px; transform: rotate(180deg); }
-.ui-title { font-size: 18px; font-weight: 600; color: #191B20; }
+.ui-title { font-size: 18px; font-weight: 800; color: #191B20; letter-spacing: -0.5px; }
+.ui-nav-right { margin-left: auto; margin-right: 100px; display: flex; align-items: center; }
 .ui-body { position: relative; }
 </style>

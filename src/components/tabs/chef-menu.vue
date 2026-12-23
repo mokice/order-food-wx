@@ -13,7 +13,10 @@
           <text class="title">这周吃什么</text>
           <image class="doodle" :src="$asset('doodle-title.svg')" mode="aspectFit" />
         </view>
-        <view class="chef-tag">主厨模式</view>
+        <view class="upload-entry" @tap="uploadDish">
+          <image class="upload-ico" src="/static/icon-cloud-upload.svg" mode="aspectFit" />
+          <text>上传菜品</text>
+        </view>
       </view>
       <view class="range pad">6 月 15 日 — 6 月 21 日</view>
 
@@ -65,7 +68,7 @@
           </view>
           <view class="minus-btn" @tap="removeDish(food.id)"><text class="minus"></text></view>
         </view>
-        <view v-if="list.length === 0" class="empty">这餐还没有安排菜品</view>
+        <ui-empty v-if="list.length === 0" text="这餐还没有安排菜品" />
       </view>
 
       <!-- 发布按钮 -->
@@ -82,9 +85,11 @@
 
 <script>
 import { foods, meals } from '@/common/data.js'
+import UiEmpty from '@/components/ui-empty.vue'
 
 export default {
   name: 'chef-menu',
+  components: { UiEmpty },
   data() {
     return {
       role: 'chef',
@@ -109,14 +114,17 @@ export default {
       if (r === 'diner') this.$emit('switch-role', 'diner')
     },
     addDish() {
-      const next = foods.find(f => !this.menuIds.includes(f.id))
-      if (next) this.menuIds.push(next.id)
-      else uni.showToast({ title: '菜品库全加啦', icon: 'none' })
+      uni.navigateTo({ url: '/pages/pick/pick' })
+    },
+    uploadDish() {
+      uni.navigateTo({ url: '/pages/upload-dish/upload-dish' })
     },
     removeDish(id) {
       this.menuIds = this.menuIds.filter(x => x !== id)
     },
     publish() {
+      uni.setStorageSync('menu_empty', false)
+      this.$emit('switch-role', 'diner')
       uni.showToast({ title: '一周菜单已发布', icon: 'success' })
     }
   }
@@ -138,7 +146,8 @@ export default {
 .title-wrap { display: flex; align-items: center; }
 .title { font-size: $fs-display; font-weight: 900; letter-spacing: -2rpx; color: $ink; transform: skewX(-6deg); }
 .doodle { width: 56rpx; height: 52rpx; margin-left: 9rpx; }
-.chef-tag { padding: 10rpx 20rpx; border-radius: $r-pill; background: rgba(26,21,33,.07); color: $ink-soft; font-size: 22rpx; font-weight: 700; }
+.upload-entry { display: flex; align-items: center; gap: 8rpx; padding: 12rpx 22rpx; border-radius: $r-pill; background: rgba(255,255,255,.72); border: 1rpx solid rgba(255,255,255,.93); color: $ink; font-size: 24rpx; font-weight: 700; box-shadow: 0 6rpx 22rpx rgba(12,122,64,.12); transform: rotate(2deg); }
+.upload-ico { width: 30rpx; height: 30rpx; }
 .range { margin-top: 8rpx; font-size: 23rpx; color: $ink-soft; }
 
 .week { display: flex; align-items: center; justify-content: space-around; margin: 24rpx $gutter 0; height: 142rpx; border-radius: 40rpx; padding: 0 10rpx; }
@@ -169,7 +178,6 @@ export default {
 .heart-icon { width: 40rpx; height: 42rpx; }
 .minus-btn { flex: none; width: 62rpx; height: 62rpx; border-radius: 50%; background: rgba(26,21,33,.05); display: grid; place-items: center; }
 .minus { position: relative; display: block; width: 24rpx; height: 3rpx; background: $ink-soft; border-radius: 2rpx; }
-.empty { text-align: center; color: $muted; padding: 80rpx 0; font-size: 26rpx; }
 
 .publish-bar { position: fixed; left: 0; right: 0; bottom: calc(148rpx + env(safe-area-inset-bottom)); z-index: 1000; padding: 0 $gutter; }
 .publish { height: 102rpx; border-radius: $r-pill; background: $lime; color: $ink; display: flex; align-items: center; justify-content: center; gap: 12rpx; font-size: 32rpx; font-weight: 800; box-shadow: 0 12rpx 30rpx rgba(140,180,50,.28); }

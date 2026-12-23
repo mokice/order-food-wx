@@ -29,6 +29,23 @@
         </view>
       </view>
 
+      <!-- 空态：本周尚未发布菜单，邀请去设计 -->
+      <view v-if="menuEmpty" class="empty-state pad">
+        <view class="empty-art">
+          <image class="empty-star-l" src="/static/icon-star-orange.svg" mode="aspectFit" />
+          <image class="empty-star-r" src="/static/icon-star-purple.svg" mode="aspectFit" />
+          <image class="empty-mascot" src="/static/rice-empty.png" mode="aspectFit" />
+        </view>
+        <text class="empty-title">这一餐还没有安排菜单</text>
+        <text class="empty-sub"><br />马上来设计一份专属菜单吧</text>
+        <view class="empty-cta" @tap="goDesign">
+          <image class="empty-cta-ico" src="/static/icon-pencil.svg" mode="aspectFit" />
+          <text>去设计菜单</text>
+          <text class="empty-cta-arrow">↗</text>
+        </view>
+      </view>
+
+      <block v-else>
       <!-- 主厨推荐大图 -->
       <view class="hero-wrap pad">
         <view class="hero" @tap="goDish(hero.id)">
@@ -89,6 +106,20 @@
         <view v-if="filteredFoods.length===0" class="empty">这餐还没有安排</view>
       </view>
       <view class="bottom-space"></view>
+      </block>
+    </view>
+
+    <!-- 餐篮悬浮条：点 + 加入餐篮后弹出，点去确认才进确认点餐页 -->
+    <view v-if="basket.length" class="basket-dock">
+      <view class="basket-bar">
+        <view class="basket-info" @tap="goCart">
+          <image class="basket-ico" :src="$asset('icon-soup.svg')" mode="aspectFit" />
+          <text class="basket-count">{{ basket.length }} 份</text>
+          <image class="heart-icon" :src="$asset('j1.png')" />
+          <text class="basket-love">{{ basketLove }}</text>
+        </view>
+        <view class="basket-go" @tap="goCart"><text>去确认</text><text class="go-arrow">→</text></view>
+      </view>
     </view>
 
     <!-- 选择用餐时间弹框 -->
@@ -119,7 +150,7 @@ export default {
   components: { ChefMenu },
   data() {
     return {
-      role: 'diner', catIndex: 0,
+      role: 'diner', catIndex: 0, menuEmpty: false,
       user, dateLabel, cats, meals, foods, currentMenu, basket: [],
       showDatePicker: false, pickedDay: 3, pickedMeal: 2,
       dayOptions: [
@@ -128,7 +159,11 @@ export default {
       ]
     }
   },
+  created() {
+    this.menuEmpty = uni.getStorageSync('menu_empty') === true
+  },
   computed: {
+    basketLove() { return this.basket.reduce((s, id) => { const f = this.foods.find(x => x.id === id); return s + (f ? f.love : 0) }, 0) },
     hero() { return this.foods.find(f=>f.id===0) || this.foods[0] },
     filteredFoods() {
       let list = this.currentMenu.slice(1).map(id=>this.foods.find(f=>f.id===id)).filter(Boolean)
@@ -140,15 +175,17 @@ export default {
     }
   },
   methods: {
-    switchRole(r){ this.role=r; this.$emit('role-change', r) },
+    switchRole(r){ this.role=r; if (r === 'diner') this.menuEmpty = uni.getStorageSync('menu_empty') === true; this.$emit('role-change', r) },
+    goDesign(){ this.switchRole('chef') },
     setCat(i){ this.catIndex=i },
     changeDate(){ this.pickedDay=3; this.pickedMeal=2; this.showDatePicker=true },
     closePicker(){ this.showDatePicker=false },
     confirmDate(){ const d=this.dayOptions[this.pickedDay]; this.dateLabel=`6 月 ${d.date} 日　周${d.w} · ${this.meals[this.pickedMeal]}`; this.showDatePicker=false },
-    goDish(id){ uni.showToast({title:`菜品详情 #${id}（待实现）`,icon:'none'}) },
-    goSearch(){ uni.showToast({title:'搜索（待实现）',icon:'none'}) },
-    goWallet(){ uni.showToast({title:'爱心明细（待实现）',icon:'none'}) },
-    addToBasket(id){ this.basket.push(id); uni.showToast({title:'已加入餐篮',icon:'none'}) }
+    goDish(id){ uni.navigateTo({url:`/pages/dish/dish?id=${id}`}) },
+    goSearch(){ uni.navigateTo({url:'/pages/search/search'}) },
+    goWallet(){ uni.navigateTo({url:'/pages/wallet/wallet'}) },
+    addToBasket(id){ this.basket.push(id) },
+    goCart(){ uni.navigateTo({url:'/pages/cart/cart'}) }
   }
 }
 </script>
@@ -222,6 +259,19 @@ export default {
 .tile-add { flex:none; width:62rpx; height:62rpx; border-radius:50%; background:$lime; color:$ink; display:flex; align-items:center; justify-content:center; margin-left:8rpx; }
 .tile-add .plus { width:20rpx; height:20rpx; }
 .empty { width:100%; text-align:center; color:$muted; padding:80rpx 0; font-size:26rpx; }
+
+/* 空态：邀请设计菜单 */
+.empty-state { padding-top: 96rpx; padding-bottom: 60rpx; display: flex; flex-direction: column; align-items: center; }
+.empty-art { position: relative; display: flex; justify-content: center; width: 100%; height: 460rpx; }
+.empty-mascot { width: 440rpx; height: 440rpx; }
+.empty-star-l { position: absolute; left: 20rpx; top: 60rpx; width: 64rpx; height: 64rpx; transform: rotate(20deg); }
+.empty-star-r { position: absolute; right: 20rpx; top: 300rpx; width: 72rpx; height: 72rpx; }
+.empty-title { margin-top: 40rpx; font-size: 46rpx; font-weight: 900; color: $ink; letter-spacing: -1rpx; }
+.empty-sub { margin-top: 20rpx; text-align: center; font-size: 27rpx; line-height: 1.7; color: $ink-soft; }
+.empty-cta { display: flex; align-items: center; justify-content: center; gap: 12rpx; margin-top: 56rpx; height: 100rpx; padding: 0 48rpx; border-radius: $r-pill; background: $lime; color: $ink; font-size: 31rpx; font-weight: 800; box-shadow: 0 12rpx 30rpx rgba(140,180,50,.28); }
+.empty-cta-ico { width: 34rpx; height: 34rpx; }
+.empty-cta-arrow { font-size: 34rpx; font-weight: 900; line-height: 1; }
+
 .bottom-space { height:180rpx; }
 
 .picker-mask { position:fixed; inset:0; z-index:1000; background:rgba(28,32,30,.42); display:flex; align-items:flex-end; }
@@ -237,4 +287,15 @@ export default {
 .meal-chip { flex:1; height:80rpx; border-radius:$r-pill; display:grid; place-items:center; background:#F3F2EE; color:$ink-soft; font-size:27rpx; font-weight:700; }
 .meal-chip.on { background:$ink; color:#fff; }
 .picker-ok { height:92rpx; border-radius:$r-pill; display:grid; place-items:center; background:$lime; color:$ink; font-size:31rpx; font-weight:800; }
+
+/* 餐篮悬浮条 */
+.basket-dock { position:fixed; left:0; right:0; bottom:calc(136rpx + env(safe-area-inset-bottom)); z-index:60; padding:0 $gutter; }
+.basket-bar { display:flex; align-items:center; justify-content:space-between; height:112rpx; padding:0 14rpx 0 30rpx; border-radius:$r-pill; background:#1D2024; box-shadow:0 14rpx 34rpx rgba(0,0,0,.28); }
+.basket-info { display:flex; align-items:center; gap:12rpx; }
+.basket-ico { width:40rpx; height:40rpx; }
+.basket-count { font-size:29rpx; font-weight:800; color:#fff; }
+.basket-info .heart-icon { width:36rpx; height:36rpx; margin-left:8rpx; }
+.basket-love { font-size:33rpx; font-weight:800; color:#fff; font-family:Arial; }
+.basket-go { display:flex; align-items:center; gap:6rpx; height:84rpx; padding:0 28rpx; border-radius:$r-pill; background:$lime; color:$ink; font-size:29rpx; font-weight:800; }
+.go-arrow { font-size:22rpx; line-height:1; }
 </style>

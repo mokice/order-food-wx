@@ -18,6 +18,7 @@
 
 <script>
 import { asset } from '@/common/config'
+import { takePendingTab } from '@/common/nav.js'
 import UiPage from '@/components/ui-page.vue'
 import Home from '@/components/tabs/home.vue'
 import Sport from '@/components/tabs/sport.vue'
@@ -45,6 +46,19 @@ export default {
       // 所有背景一次预加载，切换只淡入淡出，避免闪白
       allBgs: [...new Set([...BG, asset('chef-bg.png'), asset('bg-white.png')])]
     }
+  },
+  onLoad(options) {
+    const t = Number(options && options.tab)
+    if (Number.isInteger(t) && t >= 0 && t < 5) {
+      this.current = t
+      this.extendTop = (t === 3)
+    }
+    if (options && options.empty === '1') uni.setStorageSync('menu_empty', true)
+  },
+  onShow() {
+    // 消费返回时携带的目标 tab（navigateBack 不会触发 onLoad，用 onShow 同步）
+    const t = takePendingTab()
+    if (Number.isInteger(t) && t >= 0 && t < 5) this.onTabChange(t)
   },
   computed: {
     bg() {
