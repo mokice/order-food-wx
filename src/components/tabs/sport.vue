@@ -69,7 +69,7 @@
 
       <!-- 我的训练项目 -->
       <view class="section pad">
-        <text class="section-title">我的训练项目</text>
+        <text class="section-title">所有训练项目</text>
         <text class="section-link" @tap="goArrange">安排训练 ›</text>
       </view>
       <view class="routine-list pad">
